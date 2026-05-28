@@ -1,0 +1,1895 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🌊 Week-end Anniversaire — Arcachon 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Paytone+One&family=Nunito:wght@400;600;700;800;900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* ═══════════════════════════════════════════
+   VARIABLES & RESET
+═══════════════════════════════════════════ */
+:root {
+  --ocean: #0077B6;
+  --ocean-deep: #023E8A;
+  --sky: #48CAE4;
+  --turquoise: #00B4D8;
+  --sun: #FFD60A;
+  --sunset: #FF6B35;
+  --rose: #FF006E;
+  --pink: #FB5607;
+  --white: #FFFDF7;
+  --sand: #FFF3B0;
+  --mint: #06D6A0;
+  --purple: #8338EC;
+  --dark: #0A0A1A;
+  --glass: rgba(255,255,255,0.12);
+  --glass-border: rgba(255,255,255,0.25);
+  --shadow: 0 20px 60px rgba(0,0,0,0.3);
+  --font-title: 'Paytone One', sans-serif;
+  --font-body: 'Nunito', sans-serif;
+  --font-mono: 'Space Mono', monospace;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: var(--font-body);
+  background: var(--dark);
+  color: var(--white);
+  overflow-x: hidden;
+  cursor: none;
+}
+
+/* ═══════════════════════════════════════════
+   CUSTOM CURSOR
+═══════════════════════════════════════════ */
+.cursor {
+  width: 20px; height: 20px;
+  border: 2px solid var(--sun);
+  border-radius: 50%;
+  position: fixed; top: 0; left: 0;
+  pointer-events: none; z-index: 99999;
+  transform: translate(-50%, -50%);
+  transition: all 0.1s ease;
+  mix-blend-mode: difference;
+}
+.cursor-dot {
+  width: 6px; height: 6px;
+  background: var(--sun);
+  border-radius: 50%;
+  position: fixed; top: 0; left: 0;
+  pointer-events: none; z-index: 99999;
+  transform: translate(-50%, -50%);
+}
+
+/* ═══════════════════════════════════════════
+   LOADER
+═══════════════════════════════════════════ */
+#loader {
+  position: fixed; inset: 0;
+  background: var(--dark);
+  z-index: 9999;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  gap: 24px;
+  transition: opacity 0.8s ease, visibility 0.8s ease;
+}
+#loader.hidden { opacity: 0; visibility: hidden; }
+.loader-wave {
+  display: flex; gap: 8px; align-items: flex-end;
+}
+.loader-wave span {
+  width: 12px; height: 40px;
+  border-radius: 6px;
+  animation: wave-bar 1s ease-in-out infinite;
+}
+.loader-wave span:nth-child(1) { background: var(--ocean); animation-delay: 0s; }
+.loader-wave span:nth-child(2) { background: var(--turquoise); animation-delay: 0.1s; }
+.loader-wave span:nth-child(3) { background: var(--sun); animation-delay: 0.2s; }
+.loader-wave span:nth-child(4) { background: var(--sunset); animation-delay: 0.3s; }
+.loader-wave span:nth-child(5) { background: var(--rose); animation-delay: 0.4s; }
+.loader-wave span:nth-child(6) { background: var(--mint); animation-delay: 0.5s; }
+@keyframes wave-bar {
+  0%, 100% { height: 10px; opacity: 0.5; }
+  50% { height: 50px; opacity: 1; }
+}
+.loader-text {
+  font-family: var(--font-title);
+  font-size: 1.4rem;
+  background: linear-gradient(90deg, var(--ocean), var(--sun), var(--rose));
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  animation: shimmer 2s linear infinite;
+  background-size: 200%;
+}
+@keyframes shimmer {
+  0% { background-position: 0% }
+  100% { background-position: 200% }
+}
+.loader-emoji { font-size: 3rem; animation: spin-bounce 1s ease-in-out infinite; }
+@keyframes spin-bounce {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-15px) rotate(20deg); }
+}
+
+/* ═══════════════════════════════════════════
+   NAV
+═══════════════════════════════════════════ */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+  padding: 12px 24px;
+  background: rgba(10,10,26,0.8);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--glass-border);
+  display: flex; align-items: center; justify-content: space-between;
+}
+.nav-logo {
+  font-family: var(--font-title);
+  font-size: 1.2rem;
+  background: linear-gradient(90deg, var(--sky), var(--sun));
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+}
+.nav-links {
+  display: flex; gap: 4px;
+  list-style: none;
+}
+.nav-links a {
+  color: var(--white);
+  text-decoration: none;
+  padding: 8px 14px;
+  border-radius: 20px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  transition: all 0.3s;
+  white-space: nowrap;
+}
+.nav-links a:hover, .nav-links a.active {
+  background: linear-gradient(135deg, var(--ocean), var(--turquoise));
+  box-shadow: 0 0 20px rgba(0,180,216,0.4);
+}
+.nav-mobile-btn {
+  display: none;
+  background: none; border: none; cursor: pointer;
+  font-size: 1.5rem; color: var(--white);
+}
+
+/* ═══════════════════════════════════════════
+   PAGES SYSTEM
+═══════════════════════════════════════════ */
+.page {
+  min-height: 100vh;
+  display: none;
+  animation: fadeIn 0.5s ease;
+}
+.page.active { display: block; }
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ═══════════════════════════════════════════
+   PAGE 1 — ACCUEIL
+═══════════════════════════════════════════ */
+.hero {
+  min-height: 100vh;
+  position: relative;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  text-align: center; padding: 100px 20px 60px;
+  overflow: hidden;
+}
+.hero-bg {
+  position: absolute; inset: 0;
+  background: 
+    radial-gradient(ellipse at 20% 50%, rgba(0,119,182,0.4) 0%, transparent 60%),
+    radial-gradient(ellipse at 80% 20%, rgba(255,107,53,0.4) 0%, transparent 60%),
+    radial-gradient(ellipse at 50% 80%, rgba(255,0,110,0.3) 0%, transparent 60%),
+    linear-gradient(180deg, #010B1A 0%, #012345 50%, #0A2A5A 100%);
+}
+.hero-stars {
+  position: absolute; inset: 0;
+  background-image: 
+    radial-gradient(2px 2px at 10% 15%, white, transparent),
+    radial-gradient(2px 2px at 30% 5%, white, transparent),
+    radial-gradient(1px 1px at 50% 25%, rgba(255,255,255,0.7), transparent),
+    radial-gradient(2px 2px at 70% 10%, white, transparent),
+    radial-gradient(1px 1px at 85% 30%, rgba(255,255,255,0.6), transparent),
+    radial-gradient(2px 2px at 15% 45%, rgba(255,255,255,0.8), transparent),
+    radial-gradient(1px 1px at 40% 60%, rgba(255,255,255,0.4), transparent),
+    radial-gradient(2px 2px at 90% 55%, white, transparent);
+}
+
+/* Waves */
+.wave-container {
+  position: absolute; bottom: 0; left: 0; right: 0;
+  height: 200px; overflow: hidden;
+}
+.wave {
+  position: absolute; bottom: 0; left: -100px;
+  width: calc(100% + 200px); height: 180px;
+  background: linear-gradient(180deg, transparent, rgba(0,119,182,0.3));
+  border-radius: 50% 50% 0 0 / 30px 30px 0 0;
+  animation: wave-anim 6s ease-in-out infinite;
+}
+.wave:nth-child(2) {
+  background: linear-gradient(180deg, transparent, rgba(0,180,216,0.2));
+  animation: wave-anim 8s ease-in-out infinite reverse;
+  animation-delay: -2s;
+}
+.wave:nth-child(3) {
+  background: linear-gradient(180deg, transparent, rgba(72,202,228,0.15));
+  animation: wave-anim 10s ease-in-out infinite;
+  animation-delay: -4s;
+}
+@keyframes wave-anim {
+  0%, 100% { transform: translateX(0) scaleY(1); }
+  50% { transform: translateX(30px) scaleY(1.1); }
+}
+
+.hero-badge {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: var(--glass); border: 1px solid var(--glass-border);
+  backdrop-filter: blur(10px);
+  padding: 8px 20px; border-radius: 50px;
+  font-size: 0.85rem; font-weight: 700;
+  margin-bottom: 28px;
+  animation: float 3s ease-in-out infinite;
+}
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+
+.hero-title {
+  font-family: var(--font-title);
+  font-size: clamp(2.2rem, 6vw, 5rem);
+  line-height: 1.1;
+  margin-bottom: 20px;
+  background: linear-gradient(135deg, #fff 0%, var(--sky) 40%, var(--sun) 70%, var(--sunset) 100%);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 0 30px rgba(72,202,228,0.3));
+}
+.hero-subtitle {
+  font-size: clamp(1rem, 2.5vw, 1.4rem);
+  color: rgba(255,255,255,0.8);
+  margin-bottom: 50px;
+  font-weight: 600;
+  max-width: 600px;
+}
+
+/* Countdown */
+.countdown-wrapper {
+  margin-bottom: 50px;
+}
+.countdown-label {
+  font-size: 0.8rem; font-weight: 700; letter-spacing: 3px;
+  text-transform: uppercase; color: var(--sun);
+  margin-bottom: 16px;
+}
+.countdown {
+  display: flex; gap: 12px; justify-content: center; flex-wrap: wrap;
+}
+.count-block {
+  background: var(--glass);
+  border: 1px solid var(--glass-border);
+  backdrop-filter: blur(20px);
+  border-radius: 16px;
+  padding: 16px 20px;
+  min-width: 90px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+.count-block::before {
+  content: '';
+  position: absolute; top: 0; left: 0; right: 0; height: 2px;
+  background: linear-gradient(90deg, var(--ocean), var(--sky), var(--sun));
+}
+.count-num {
+  font-family: var(--font-mono);
+  font-size: 2.5rem; font-weight: 700;
+  background: linear-gradient(180deg, white, var(--sky));
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  line-height: 1;
+}
+.count-unit {
+  font-size: 0.7rem; font-weight: 700; letter-spacing: 2px;
+  text-transform: uppercase; color: rgba(255,255,255,0.5);
+  margin-top: 4px;
+}
+
+/* Buttons */
+.btn-primary {
+  display: inline-flex; align-items: center; gap: 10px;
+  background: linear-gradient(135deg, var(--ocean), var(--turquoise));
+  color: white; border: none; border-radius: 50px;
+  padding: 16px 36px; font-size: 1rem; font-weight: 800;
+  font-family: var(--font-body);
+  cursor: pointer; text-decoration: none;
+  box-shadow: 0 10px 40px rgba(0,119,182,0.4);
+  transition: all 0.3s;
+  position: relative; overflow: hidden;
+}
+.btn-primary::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: linear-gradient(135deg, var(--turquoise), var(--sun));
+  opacity: 0; transition: opacity 0.3s;
+}
+.btn-primary:hover { transform: translateY(-3px); box-shadow: 0 20px 60px rgba(0,119,182,0.5); }
+.btn-primary:hover::before { opacity: 1; }
+.btn-primary span { position: relative; z-index: 1; }
+
+/* Sound button */
+.sound-btn {
+  position: fixed; bottom: 24px; right: 24px; z-index: 500;
+  width: 50px; height: 50px; border-radius: 50%;
+  background: linear-gradient(135deg, var(--ocean), var(--rose));
+  border: none; cursor: pointer; font-size: 1.2rem;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+  transition: transform 0.3s;
+  display: flex; align-items: center; justify-content: center;
+}
+.sound-btn:hover { transform: scale(1.1); }
+
+/* Info Cards */
+.info-section {
+  padding: 80px 20px;
+  background: linear-gradient(180deg, #010B1A 0%, #02183A 100%);
+}
+.section-title {
+  text-align: center;
+  font-family: var(--font-title);
+  font-size: clamp(1.8rem, 4vw, 3rem);
+  margin-bottom: 60px;
+  background: linear-gradient(90deg, var(--sky), var(--sun));
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+}
+.cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 24px;
+  max-width: 1200px; margin: 0 auto;
+}
+.info-card {
+  background: var(--glass);
+  border: 1px solid var(--glass-border);
+  border-radius: 24px;
+  padding: 32px;
+  backdrop-filter: blur(20px);
+  transition: all 0.4s;
+  position: relative; overflow: hidden;
+  cursor: default;
+}
+.info-card::before {
+  content: '';
+  position: absolute; top: 0; left: 0; right: 0; height: 3px;
+  background: var(--gradient);
+}
+.info-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 30px 60px rgba(0,0,0,0.3), 0 0 40px var(--glow);
+}
+.info-card .card-icon {
+  font-size: 2.5rem; margin-bottom: 16px; display: block;
+}
+.info-card h3 {
+  font-size: 1.3rem; font-weight: 800; margin-bottom: 12px;
+  color: var(--white);
+}
+.info-card p {
+  color: rgba(255,255,255,0.7); line-height: 1.7; font-size: 0.95rem;
+}
+
+.description-block {
+  max-width: 900px; margin: 60px auto;
+  background: var(--glass);
+  border: 1px solid var(--glass-border);
+  border-radius: 24px; padding: 40px;
+  backdrop-filter: blur(20px);
+  position: relative; overflow: hidden;
+}
+.description-block::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: linear-gradient(135deg, rgba(0,119,182,0.1), rgba(255,214,10,0.05));
+  pointer-events: none;
+}
+.description-block p {
+  font-size: 1.05rem; line-height: 1.9;
+  color: rgba(255,255,255,0.85);
+  margin-bottom: 16px;
+}
+.description-block p:last-child { margin-bottom: 0; }
+.epreuves-list {
+  list-style: none; display: flex; flex-wrap: wrap; gap: 10px; margin: 16px 0;
+}
+.epreuves-list li {
+  background: rgba(0,119,182,0.2);
+  border: 1px solid rgba(0,119,182,0.4);
+  border-radius: 20px; padding: 6px 16px;
+  font-size: 0.9rem; font-weight: 700;
+}
+
+/* ═══════════════════════════════════════════
+   PAGE 2 — ÉQUIPES
+═══════════════════════════════════════════ */
+.teams-page {
+  padding: 100px 20px 80px;
+  background: linear-gradient(180deg, #010B1A 0%, #0A0520 100%);
+  min-height: 100vh;
+}
+.teams-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 30px;
+  max-width: 1200px; margin: 0 auto;
+}
+.team-card {
+  border-radius: 28px;
+  padding: 36px;
+  position: relative; overflow: hidden;
+  border: 2px solid transparent;
+  transition: all 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+  cursor: pointer;
+}
+.team-card::before {
+  content: '';
+  position: absolute; inset: 0; border-radius: 26px;
+  opacity: 0.15;
+  transition: opacity 0.3s;
+}
+.team-card:hover { transform: translateY(-12px) scale(1.02); }
+.team-card:hover::before { opacity: 0.25; }
+
+/* Team 1 */
+.team-1 {
+  background: linear-gradient(135deg, rgba(131,56,236,0.2), rgba(255,107,53,0.1));
+  border-color: rgba(131,56,236,0.5);
+  --team-color: #8338EC;
+  --team-glow: rgba(131,56,236,0.4);
+}
+.team-1::before { background: linear-gradient(135deg, #8338EC, #FF6B35); }
+.team-1:hover { box-shadow: 0 30px 80px rgba(131,56,236,0.3), 0 0 0 1px rgba(131,56,236,0.5); }
+
+/* Team 2 */
+.team-2 {
+  background: linear-gradient(135deg, rgba(0,119,182,0.2), rgba(0,180,216,0.1));
+  border-color: rgba(0,180,216,0.5);
+  --team-color: #00B4D8;
+  --team-glow: rgba(0,180,216,0.4);
+}
+.team-2::before { background: linear-gradient(135deg, #0077B6, #00B4D8); }
+.team-2:hover { box-shadow: 0 30px 80px rgba(0,180,216,0.3), 0 0 0 1px rgba(0,180,216,0.5); }
+
+/* Team 3 */
+.team-3 {
+  background: linear-gradient(135deg, rgba(255,0,110,0.2), rgba(255,214,10,0.1));
+  border-color: rgba(255,0,110,0.5);
+  --team-color: #FF006E;
+  --team-glow: rgba(255,0,110,0.4);
+}
+.team-3::before { background: linear-gradient(135deg, #FF006E, #FFD60A); }
+.team-3:hover { box-shadow: 0 30px 80px rgba(255,0,110,0.3), 0 0 0 1px rgba(255,0,110,0.5); }
+
+.team-header {
+  display: flex; align-items: flex-start; gap: 16px; margin-bottom: 24px;
+}
+.team-emoji {
+  font-size: 3rem; line-height: 1;
+  filter: drop-shadow(0 0 15px currentColor);
+  animation: float 3s ease-in-out infinite;
+}
+.team-title-block h2 {
+  font-family: var(--font-title);
+  font-size: 1.5rem; line-height: 1.1;
+  color: white; margin-bottom: 6px;
+}
+.team-category {
+  font-size: 0.8rem; font-weight: 700; letter-spacing: 2px;
+  text-transform: uppercase;
+  padding: 4px 12px; border-radius: 20px;
+  background: rgba(255,255,255,0.1);
+  color: var(--team-color);
+}
+.team-vibe {
+  font-size: 0.85rem; color: rgba(255,255,255,0.6);
+  margin-bottom: 24px; font-style: italic; font-weight: 600;
+}
+.members-grid {
+  display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px;
+}
+.member-chip {
+  background: rgba(255,255,255,0.08);
+  border: 1px solid rgba(255,255,255,0.15);
+  border-radius: 20px; padding: 6px 14px;
+  font-size: 0.85rem; font-weight: 700;
+  transition: all 0.2s;
+  position: relative;
+}
+.member-chip:hover {
+  background: rgba(255,255,255,0.15);
+  transform: scale(1.05);
+}
+.member-chip.birthday { border-color: var(--sun); color: var(--sun); }
+.member-chip.birthday::after {
+  content: '🎂'; margin-left: 4px;
+}
+.score-display {
+  margin-top: 20px;
+}
+.score-label {
+  font-size: 0.75rem; font-weight: 700; letter-spacing: 2px;
+  text-transform: uppercase; color: rgba(255,255,255,0.5);
+  margin-bottom: 8px;
+}
+.score-bar-track {
+  height: 8px; background: rgba(255,255,255,0.1);
+  border-radius: 10px; overflow: hidden; margin-bottom: 8px;
+}
+.score-bar-fill {
+  height: 100%; border-radius: 10px;
+  background: linear-gradient(90deg, var(--team-color), white);
+  width: 0%;
+  transition: width 1.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+  box-shadow: 0 0 10px var(--team-color);
+}
+.score-value {
+  font-family: var(--font-mono);
+  font-size: 1.5rem; font-weight: 700;
+  color: var(--team-color);
+  text-shadow: 0 0 20px var(--team-color);
+}
+
+/* ═══════════════════════════════════════════
+   PAGE 3 — PROGRAMME
+═══════════════════════════════════════════ */
+.programme-page {
+  padding: 100px 20px 80px;
+  background: linear-gradient(180deg, #010B1A 0%, #001A20 100%);
+  min-height: 100vh;
+}
+.weather-widget {
+  max-width: 400px; margin: 0 auto 60px;
+  background: var(--glass);
+  border: 1px solid var(--glass-border);
+  border-radius: 20px; padding: 20px;
+  backdrop-filter: blur(20px);
+  display: flex; align-items: center; gap: 20px;
+  flex-wrap: wrap; justify-content: center;
+}
+.weather-icon { font-size: 3rem; }
+.weather-info h4 { font-size: 1.1rem; font-weight: 800; }
+.weather-info p { color: rgba(255,255,255,0.6); font-size: 0.85rem; }
+.weather-temp {
+  font-family: var(--font-mono);
+  font-size: 2rem; font-weight: 700; color: var(--sun);
+  margin-left: auto;
+}
+.day-section { max-width: 900px; margin: 0 auto 60px; }
+.day-header {
+  display: flex; align-items: center; gap: 16px;
+  margin-bottom: 32px;
+}
+.day-badge {
+  font-family: var(--font-title);
+  font-size: 1.4rem;
+  padding: 10px 24px; border-radius: 50px;
+  background: linear-gradient(135deg, var(--ocean), var(--turquoise));
+  box-shadow: 0 10px 30px rgba(0,119,182,0.3);
+}
+.day-line { flex: 1; height: 2px; background: linear-gradient(90deg, rgba(0,180,216,0.5), transparent); }
+.timeline {
+  position: relative;
+  padding-left: 40px;
+}
+.timeline::before {
+  content: '';
+  position: absolute; left: 12px; top: 0; bottom: 0; width: 2px;
+  background: linear-gradient(180deg, var(--ocean), var(--rose), var(--sun));
+}
+.timeline-item {
+  position: relative; margin-bottom: 24px;
+  background: var(--glass);
+  border: 1px solid var(--glass-border);
+  border-radius: 20px; padding: 24px;
+  backdrop-filter: blur(20px);
+  transition: all 0.3s;
+}
+.timeline-item::before {
+  content: '';
+  position: absolute; left: -35px; top: 28px;
+  width: 14px; height: 14px; border-radius: 50%;
+  background: var(--ocean); border: 2px solid white;
+  box-shadow: 0 0 15px var(--ocean);
+}
+.timeline-item:hover {
+  transform: translateX(8px);
+  border-color: rgba(0,180,216,0.5);
+  box-shadow: 0 10px 30px rgba(0,180,216,0.2);
+}
+.timeline-time {
+  font-family: var(--font-mono);
+  font-size: 0.8rem; color: var(--sky);
+  margin-bottom: 6px; font-weight: 700;
+}
+.timeline-title {
+  font-size: 1.1rem; font-weight: 800; margin-bottom: 8px;
+  display: flex; align-items: center; gap: 8px;
+}
+.timeline-desc {
+  font-size: 0.9rem; color: rgba(255,255,255,0.7); line-height: 1.6;
+}
+.timeline-badge {
+  display: inline-block; padding: 3px 10px; border-radius: 10px;
+  font-size: 0.75rem; font-weight: 700;
+  background: linear-gradient(135deg, var(--ocean), var(--turquoise));
+  margin-top: 10px;
+}
+
+/* ═══════════════════════════════════════════
+   PAGE 4 — RÈGLES
+═══════════════════════════════════════════ */
+.rules-page {
+  padding: 100px 20px 80px;
+  background: linear-gradient(180deg, #010B1A 0%, #1A0A00 100%);
+  min-height: 100vh;
+}
+.rules-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+  gap: 28px;
+  max-width: 1200px; margin: 0 auto;
+}
+.rule-card {
+  border-radius: 24px; padding: 32px;
+  position: relative; overflow: hidden;
+  transition: all 0.4s;
+  border: 1px solid;
+}
+.rule-card:hover {
+  transform: translateY(-6px) rotate(0.5deg);
+}
+.rule-card-header {
+  display: flex; align-items: center; gap: 16px; margin-bottom: 20px;
+}
+.rule-icon {
+  width: 60px; height: 60px; border-radius: 16px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.8rem; flex-shrink: 0;
+}
+.rule-card h3 {
+  font-family: var(--font-title); font-size: 1.2rem;
+  color: white;
+}
+.rule-card p, .rule-card li {
+  font-size: 0.9rem; color: rgba(255,255,255,0.75);
+  line-height: 1.7;
+}
+.rule-list { list-style: none; margin: 12px 0; }
+.rule-list li { padding: 6px 0; border-bottom: 1px solid rgba(255,255,255,0.08); }
+.rule-list li:last-child { border-bottom: none; }
+.rule-list li::before { margin-right: 8px; }
+
+.points-chips {
+  display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px;
+}
+.points-chip {
+  padding: 6px 14px; border-radius: 20px;
+  font-size: 0.8rem; font-weight: 700;
+}
+
+/* Neon effect */
+.neon-text {
+  text-shadow: 0 0 7px #fff, 0 0 10px #fff, 0 0 21px #fff,
+    0 0 42px var(--sky), 0 0 82px var(--sky);
+}
+
+/* ═══════════════════════════════════════════
+   PAGE 5 — SCOREBOARD
+═══════════════════════════════════════════ */
+.score-page {
+  padding: 100px 20px 80px;
+  background: linear-gradient(180deg, #010B1A 0%, #0A1A00 100%);
+  min-height: 100vh;
+}
+.scoreboard {
+  max-width: 900px; margin: 0 auto;
+}
+.scoreboard-header {
+  text-align: center; margin-bottom: 48px;
+}
+.live-badge {
+  display: inline-flex; align-items: center; gap: 6px;
+  background: rgba(255,0,0,0.2); border: 1px solid rgba(255,0,0,0.4);
+  border-radius: 20px; padding: 6px 14px;
+  font-size: 0.8rem; font-weight: 700;
+  color: #FF4444; margin-bottom: 16px;
+}
+.live-dot {
+  width: 8px; height: 8px; border-radius: 50%;
+  background: #FF4444;
+  animation: pulse-red 1s infinite;
+}
+@keyframes pulse-red {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.5; transform: scale(0.8); }
+}
+
+.score-team-card {
+  border-radius: 24px; padding: 28px;
+  margin-bottom: 20px;
+  display: flex; align-items: center; gap: 24px;
+  position: relative; overflow: hidden;
+  transition: all 0.5s;
+  border: 2px solid transparent;
+  flex-wrap: wrap;
+}
+.score-team-card.rank-1 {
+  background: linear-gradient(135deg, rgba(255,214,10,0.15), rgba(255,107,53,0.1));
+  border-color: rgba(255,214,10,0.5);
+  box-shadow: 0 0 40px rgba(255,214,10,0.2);
+}
+.score-team-card.rank-2 {
+  background: linear-gradient(135deg, rgba(192,192,192,0.15), rgba(150,150,150,0.1));
+  border-color: rgba(192,192,192,0.4);
+}
+.score-team-card.rank-3 {
+  background: linear-gradient(135deg, rgba(184,115,51,0.15), rgba(150,80,20,0.1));
+  border-color: rgba(184,115,51,0.4);
+}
+
+.rank-icon {
+  font-size: 2rem; min-width: 40px; text-align: center;
+}
+.team-score-info { flex: 1; min-width: 200px; }
+.team-score-name {
+  font-family: var(--font-title); font-size: 1.3rem; margin-bottom: 8px;
+}
+.team-score-bar-track {
+  height: 10px; background: rgba(255,255,255,0.1);
+  border-radius: 10px; overflow: hidden;
+}
+.team-score-bar-fill {
+  height: 100%; border-radius: 10px;
+  transition: width 1s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.score-controls {
+  display: flex; align-items: center; gap: 12px;
+  flex-shrink: 0;
+}
+.score-btn {
+  width: 40px; height: 40px; border-radius: 12px; border: none;
+  font-size: 1.2rem; font-weight: 700; cursor: pointer;
+  transition: all 0.2s; display: flex; align-items: center; justify-content: center;
+  font-family: var(--font-body);
+}
+.score-btn.minus {
+  background: rgba(255,0,110,0.2); border: 1px solid rgba(255,0,110,0.4);
+  color: var(--rose);
+}
+.score-btn.plus {
+  background: rgba(6,214,160,0.2); border: 1px solid rgba(6,214,160,0.4);
+  color: var(--mint);
+}
+.score-btn:hover { transform: scale(1.1); }
+.score-num {
+  font-family: var(--font-mono); font-size: 2rem; font-weight: 700;
+  min-width: 70px; text-align: center;
+}
+
+.score-history {
+  margin-top: 40px;
+  background: var(--glass);
+  border: 1px solid var(--glass-border);
+  border-radius: 20px; padding: 24px;
+  backdrop-filter: blur(20px);
+}
+.history-title {
+  font-family: var(--font-title); font-size: 1.1rem; margin-bottom: 16px;
+  color: var(--sky);
+}
+.history-list {
+  list-style: none; max-height: 200px; overflow-y: auto;
+}
+.history-list li {
+  padding: 8px 0;
+  border-bottom: 1px solid rgba(255,255,255,0.05);
+  font-size: 0.85rem; color: rgba(255,255,255,0.7);
+  display: flex; align-items: center; gap: 8px;
+}
+.history-list li:last-child { border-bottom: none; }
+
+.reset-btn {
+  background: rgba(255,0,0,0.1); border: 1px solid rgba(255,0,0,0.3);
+  color: #FF4444; border-radius: 12px; padding: 10px 20px;
+  cursor: pointer; font-family: var(--font-body); font-weight: 700;
+  font-size: 0.9rem; transition: all 0.2s;
+  margin-top: 16px;
+}
+.reset-btn:hover { background: rgba(255,0,0,0.2); }
+
+/* ═══════════════════════════════════════════
+   PASSWORD LOCK
+═══════════════════════════════════════════ */
+.lock-overlay {
+  text-align: center; padding: 48px 24px;
+  background: var(--glass);
+  border: 1px solid var(--glass-border);
+  border-radius: 28px;
+  backdrop-filter: blur(20px);
+  margin-bottom: 32px;
+  position: relative; overflow: hidden;
+}
+.lock-overlay::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: linear-gradient(135deg, rgba(0,119,182,0.08), rgba(255,214,10,0.04));
+  pointer-events: none;
+}
+.lock-icon { font-size: 3.5rem; margin-bottom: 12px; display: block; }
+.lock-title {
+  font-family: var(--font-title); font-size: 1.4rem;
+  color: white; margin-bottom: 6px;
+}
+.lock-subtitle {
+  font-size: 0.9rem; color: rgba(255,255,255,0.5); margin-bottom: 28px;
+}
+.lock-input-row {
+  display: flex; gap: 10px; justify-content: center; flex-wrap: wrap;
+}
+.lock-input {
+  background: rgba(255,255,255,0.07);
+  border: 1.5px solid rgba(255,255,255,0.2);
+  border-radius: 14px; padding: 12px 20px;
+  color: white; font-size: 1rem; font-family: var(--font-mono);
+  outline: none; width: 180px; text-align: center;
+  transition: border-color 0.3s, box-shadow 0.3s;
+  letter-spacing: 4px;
+}
+.lock-input:focus {
+  border-color: var(--sky);
+  box-shadow: 0 0 0 3px rgba(72,202,228,0.2);
+}
+.lock-input.error {
+  border-color: var(--rose);
+  box-shadow: 0 0 0 3px rgba(255,0,110,0.2);
+  animation: shake 0.4s ease;
+}
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-8px); }
+  40% { transform: translateX(8px); }
+  60% { transform: translateX(-5px); }
+  80% { transform: translateX(5px); }
+}
+.lock-btn {
+  background: linear-gradient(135deg, var(--ocean), var(--turquoise));
+  border: none; border-radius: 14px; padding: 12px 24px;
+  color: white; font-size: 1rem; font-weight: 800;
+  font-family: var(--font-body); cursor: pointer;
+  transition: all 0.3s;
+  box-shadow: 0 8px 24px rgba(0,119,182,0.3);
+}
+.lock-btn:hover { transform: translateY(-2px); box-shadow: 0 14px 30px rgba(0,119,182,0.4); }
+.lock-error-msg {
+  margin-top: 14px; font-size: 0.85rem;
+  color: var(--rose); font-weight: 700;
+  min-height: 20px;
+}
+.admin-badge {
+  display: inline-flex; align-items: center; gap: 6px;
+  background: rgba(6,214,160,0.15); border: 1px solid rgba(6,214,160,0.4);
+  border-radius: 20px; padding: 6px 14px;
+  font-size: 0.8rem; font-weight: 700; color: var(--mint);
+  margin-bottom: 20px;
+}
+.logout-btn {
+  background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.15);
+  color: rgba(255,255,255,0.5); border-radius: 10px; padding: 7px 14px;
+  cursor: pointer; font-family: var(--font-body); font-size: 0.8rem;
+  transition: all 0.2s; margin-left: 10px;
+}
+.logout-btn:hover { background: rgba(255,0,110,0.15); border-color: rgba(255,0,110,0.3); color: var(--rose); }
+
+/* ═══════════════════════════════════════════
+   CONFETTI
+═══════════════════════════════════════════ */
+.confetti-piece {
+  position: fixed;
+  width: 10px; height: 10px;
+  top: -10px;
+  z-index: 9998;
+  animation: confetti-fall linear forwards;
+  border-radius: 2px;
+  pointer-events: none;
+}
+@keyframes confetti-fall {
+  0% { transform: translateY(-10px) rotate(0deg); opacity: 1; }
+  100% { transform: translateY(110vh) rotate(720deg); opacity: 0; }
+}
+
+/* ═══════════════════════════════════════════
+   SCORE CHANGE ANIMATION
+═══════════════════════════════════════════ */
+.score-flash {
+  animation: score-pop 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+@keyframes score-pop {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.3); }
+  100% { transform: scale(1); }
+}
+
+/* ═══════════════════════════════════════════
+   FOOTER
+═══════════════════════════════════════════ */
+footer {
+  background: rgba(0,0,0,0.5);
+  border-top: 1px solid rgba(255,255,255,0.08);
+  padding: 40px 20px;
+  text-align: center;
+}
+.footer-title {
+  font-family: var(--font-title); font-size: 1.2rem;
+  background: linear-gradient(90deg, var(--sky), var(--sun));
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  margin-bottom: 12px;
+}
+.footer-text { font-size: 0.85rem; color: rgba(255,255,255,0.4); }
+.footer-emojis { font-size: 1.5rem; margin-top: 12px; letter-spacing: 4px; }
+
+/* ═══════════════════════════════════════════
+   SCROLL REVEAL
+═══════════════════════════════════════════ */
+.reveal {
+  opacity: 0; transform: translateY(30px);
+  transition: all 0.7s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.reveal.visible { opacity: 1; transform: translateY(0); }
+
+/* ═══════════════════════════════════════════
+   RESPONSIVE
+═══════════════════════════════════════════ */
+@media (max-width: 768px) {
+  .nav-links { display: none; }
+  .nav-links.open {
+    display: flex; flex-direction: column;
+    position: absolute; top: 100%; left: 0; right: 0;
+    background: rgba(10,10,26,0.98);
+    backdrop-filter: blur(20px);
+    padding: 20px; gap: 8px;
+    border-bottom: 1px solid var(--glass-border);
+  }
+  .nav-mobile-btn { display: block; }
+  .count-num { font-size: 1.8rem; }
+  .count-block { min-width: 70px; padding: 12px; }
+  .teams-grid { grid-template-columns: 1fr; }
+  .score-team-card { flex-wrap: wrap; }
+  .score-controls { width: 100%; justify-content: center; }
+  .timeline { padding-left: 28px; }
+  .timeline-item::before { left: -23px; }
+  .rules-grid { grid-template-columns: 1fr; }
+  body { cursor: auto; }
+  .cursor, .cursor-dot { display: none; }
+}
+
+/* ═══════════════════════════════════════════
+   PARTICLES
+═══════════════════════════════════════════ */
+.particle {
+  position: fixed; pointer-events: none; z-index: 0;
+  border-radius: 50%; animation: particle-float linear infinite;
+  opacity: 0;
+}
+@keyframes particle-float {
+  0% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+  10% { opacity: 0.6; }
+  90% { opacity: 0.3; }
+  100% { transform: translateY(-100px) rotate(360deg); opacity: 0; }
+}
+
+/* Easter egg */
+.easter-egg-msg {
+  position: fixed; bottom: 80px; right: 24px;
+  background: var(--dark); border: 1px solid var(--sun);
+  border-radius: 16px; padding: 12px 16px;
+  font-size: 0.8rem; color: var(--sun);
+  z-index: 500; animation: fadeIn 0.3s ease;
+  display: none; max-width: 200px; text-align: center;
+}
+</style>
+</head>
+<body>
+
+<!-- Cursor -->
+<div class="cursor" id="cursor"></div>
+<div class="cursor-dot" id="cursorDot"></div>
+
+<!-- Loader -->
+<div id="loader">
+  <div class="loader-emoji">🌊</div>
+  <div class="loader-wave">
+    <span></span><span></span><span></span><span></span><span></span><span></span>
+  </div>
+  <div class="loader-text">Chargement du week-end...</div>
+</div>
+
+<!-- Sound button -->
+<button class="sound-btn" id="soundBtn" title="Activer/désactiver la musique">🔊</button>
+<div class="easter-egg-msg" id="easterMsg"></div>
+
+<!-- Nav -->
+<nav id="mainNav">
+  <div class="nav-logo">🌊 Arcachon 2026</div>
+  <button class="nav-mobile-btn" id="mobileMenuBtn">☰</button>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#" onclick="showPage('home')" class="active" id="nav-home">🏠 Accueil</a></li>
+    <li><a href="#" onclick="showPage('teams')" id="nav-teams">👥 Équipes</a></li>
+    <li><a href="#" onclick="showPage('programme')" id="nav-programme">📅 Programme</a></li>
+    <li><a href="#" onclick="showPage('rules')" id="nav-rules">📋 Règles</a></li>
+    <li><a href="#" onclick="showPage('scores')" id="nav-scores">🏆 Scores</a></li>
+  </ul>
+</nav>
+
+<!-- ════════════ PAGE 1 — ACCUEIL ════════════ -->
+<div class="page active" id="page-home">
+  <section class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-stars"></div>
+    <div class="wave-container">
+      <div class="wave"></div>
+      <div class="wave"></div>
+      <div class="wave"></div>
+    </div>
+    
+    <div style="position:relative;z-index:2;">
+      <div class="hero-badge">🎂 29–31 mai 2026 &nbsp;·&nbsp; Arcachon &nbsp;·&nbsp; 24 participants</div>
+      
+      <h1 class="hero-title">Week-end Anniversaire<br>au Bassin d'Arcachon</h1>
+      <p class="hero-subtitle">3 jours. 24 participants. 3 générations. 1 seule équipe gagnante.</p>
+      
+      <div class="countdown-wrapper reveal">
+        <div class="countdown-label">⏳ Le départ commence dans</div>
+        <div class="countdown">
+          <div class="count-block">
+            <div class="count-num" id="c-days">--</div>
+            <div class="count-unit">Jours</div>
+          </div>
+          <div class="count-block">
+            <div class="count-num" id="c-hours">--</div>
+            <div class="count-unit">Heures</div>
+          </div>
+          <div class="count-block">
+            <div class="count-num" id="c-mins">--</div>
+            <div class="count-unit">Minutes</div>
+          </div>
+          <div class="count-block">
+            <div class="count-num" id="c-secs">--</div>
+            <div class="count-unit">Secondes</div>
+          </div>
+        </div>
+      </div>
+      
+      <button class="btn-primary" onclick="showPage('teams')">
+        <span>🏅 Découvrir les équipes</span>
+      </button>
+    </div>
+  </section>
+
+  <section class="info-section">
+    <h2 class="section-title reveal">🏖️ Le week-end ultime</h2>
+    
+    <div class="description-block reveal">
+      <p>Ce week-end de <strong>3 jours</strong> au bord du Bassin d'Arcachon, 2 journées seront entièrement dédiées à une <strong>grande compétition familiale</strong>.</p>
+      <p>Dès le départ en voiture vendredi matin, <strong>le jeu commence</strong>.</p>
+      <p>24 participants répartis en <strong>3 équipes</strong> selon les générations s'affrontent dans une série d'épreuves :</p>
+      <ul class="epreuves-list">
+        <li>🎮 Jeux dans le jardin</li>
+        <li>🧠 Quiz</li>
+        <li>🎭 Mimes</li>
+        <li>📱 Kahoot</li>
+        <li>🎵 Blind Test</li>
+        <li>⚡ Défis surprises</li>
+      </ul>
+      <p>Tous les points s'additionnent. <strong>Une seule équipe remportera le trophée. 🏆</strong></p>
+    </div>
+
+    <div class="cards-grid">
+      <div class="info-card reveal" style="--gradient: linear-gradient(90deg,#8338EC,#FF6B35); --glow: rgba(131,56,236,0.3);">
+        <span class="card-icon">🏡</span>
+        <h3>La Villa</h3>
+        <p>Un havre de paix avec piscine, jardin. Le QG parfait pour les compétitions et les soirées de folie.</p>
+      </div>
+      <div class="info-card reveal" style="--gradient: linear-gradient(90deg,#0077B6,#00B4D8); --glow: rgba(0,180,216,0.3);">
+        <span class="card-icon">🌊</span>
+        <h3>L'Océan</h3>
+        <p>La dune du Pilat, le bassin d'Arcachon, les huîtres et les couchers de soleil. Un cadre magique pour ce week-end mémorable.</p>
+      </div>
+      <div class="info-card reveal" style="--gradient: linear-gradient(90deg,#FF006E,#FFD60A); --glow: rgba(255,0,110,0.3);">
+        <span class="card-icon">🏆</span>
+        <h3>La Compétition</h3>
+        <p>6 épreuves épiques, des points à chaque instant. Que le meilleur clan l'emporte !</p>
+      </div>
+      <div class="info-card reveal" style="--gradient: linear-gradient(90deg,#06D6A0,#48CAE4); --glow: rgba(6,214,160,0.3);">
+        <span class="card-icon">🎂</span>
+        <h3>Les Anniversaires</h3>
+        <p>Gregory, Clara et Noah soufflent leurs bougies ! Un week-end spécial pour trois générations de champions.</p>
+      </div>
+      <div class="info-card reveal" style="--gradient: linear-gradient(90deg,#FFD60A,#FF6B35); --glow: rgba(255,214,10,0.3);">
+        <span class="card-icon">🔥</span>
+        <h3>Barbecue & Fête</h3>
+        <p>Dîner anniversaire, blind test intergénérationnel, apéro devant la finale de Ligue des Champions. La totale.</p>
+      </div>
+      <div class="info-card reveal" style="--gradient: linear-gradient(90deg,#FF006E,#8338EC); --glow: rgba(131,56,236,0.3);">
+        <span class="card-icon">👨‍👩‍👧‍👦</span>
+        <h3>3 Générations</h3>
+        <p>Des 50+ aux 0-19 ans en passant par les adultes épuisés — tout le monde participe, tout le monde peut gagner !</p>
+      </div>
+    </div>
+  </section>
+  <footer>
+    <div class="footer-title">🌊 Week-end Anniversaire Arcachon 2026</div>
+    <div class="footer-text">29 · 30 · 31 Mai 2026 — Villa sur le Bassin</div>
+    <div class="footer-emojis">🏖️ 🎂 🏆 🎵 🌊</div>
+  </footer>
+</div>
+
+<!-- ════════════ PAGE 2 — ÉQUIPES ════════════ -->
+<div class="page" id="page-teams">
+  <div class="teams-page">
+    <h1 class="section-title reveal">👥 Les 3 Équipes</h1>
+    <p style="text-align:center;color:rgba(255,255,255,0.6);margin-bottom:50px;font-size:1.05rem;" class="reveal">
+      24 guerriers. 3 clans. 1 trophée. Choisissez votre camp — ou plutôt, votre génération vous a choisi.
+    </p>
+    
+    <div class="teams-grid">
+      <!-- Team 1 -->
+      <div class="team-card team-1 reveal">
+        <div class="team-header">
+          <div class="team-emoji">👑</div>
+          <div class="team-title-block">
+            <h2>50 Nuances de Genoux</h2>
+            <span class="team-category">50 ans et +</span>
+          </div>
+        </div>
+        <div class="members-grid">
+          <span class="member-chip birthday">Gregory</span>
+          <span class="member-chip">Yakup</span>
+          <span class="member-chip">Alain</span>
+          <span class="member-chip">Maryvonne</span>
+          <span class="member-chip">Isabelle</span>
+          <span class="member-chip">Mathieu</span>
+          <span class="member-chip">David</span>
+          <span class="member-chip">François</span>
+        </div>
+        <div class="score-display">
+          <div class="score-label">Score actuel</div>
+          <div class="score-bar-track">
+            <div class="score-bar-fill team1-bar" style="background:linear-gradient(90deg,#8338EC,#FF6B35)"></div>
+          </div>
+          <div class="score-value" id="team1-score-display">0 pts</div>
+        </div>
+      </div>
+
+      <!-- Team 2 -->
+      <div class="team-card team-2 reveal">
+        <div class="team-header">
+          <div class="team-emoji">💼</div>
+          <div class="team-title-block">
+            <h2>Les Seigneurs des Impôts</h2>
+            <span class="team-category">20 à 49 ans</span>
+          </div>
+        </div>
+        <div class="members-grid">
+          <span class="member-chip">Virginie</span>
+          <span class="member-chip">Ophélie</span>
+          <span class="member-chip">Guillaume</span>
+          <span class="member-chip">Thomas</span>
+          <span class="member-chip">Eugénie</span>
+          <span class="member-chip birthday">Clara</span>
+          <span class="member-chip">Clément</span>
+          <span class="member-chip">Amélie</span>
+        </div>
+        <div class="score-display">
+          <div class="score-label">Score actuel</div>
+          <div class="score-bar-track">
+            <div class="score-bar-fill team2-bar" style="background:linear-gradient(90deg,#0077B6,#00B4D8)"></div>
+          </div>
+          <div class="score-value" id="team2-score-display" style="color:var(--turquoise);text-shadow:0 0 20px var(--turquoise)">0 pts</div>
+        </div>
+      </div>
+
+      <!-- Team 3 -->
+      <div class="team-card team-3 reveal">
+        <div class="team-header">
+          <div class="team-emoji">🔥</div>
+          <div class="team-title-block">
+            <h2>Génération Brainrot</h2>
+            <span class="team-category">0 à 19 ans</span>
+          </div>
+        </div>
+        <div class="members-grid">
+          <span class="member-chip">Jale</span>
+          <span class="member-chip">Nail</span>
+          <span class="member-chip">Rose</span>
+          <span class="member-chip">Rafael</span>
+          <span class="member-chip">Mahé</span>
+          <span class="member-chip birthday">Noah</span>
+          <span class="member-chip">Ema</span>
+          <span class="member-chip">Enzo</span>
+        </div>
+        <div class="score-display">
+          <div class="score-label">Score actuel</div>
+          <div class="score-bar-track">
+            <div class="score-bar-fill team3-bar" style="background:linear-gradient(90deg,#FF006E,#FFD60A)"></div>
+          </div>
+          <div class="score-value" id="team3-score-display" style="color:var(--rose);text-shadow:0 0 20px var(--rose)">0 pts</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Legend -->
+    <div style="text-align:center;margin-top:40px;color:rgba(255,255,255,0.4);font-size:0.85rem;" class="reveal">
+      🎂 = fête son anniversaire ce week-end
+    </div>
+  </div>
+  <footer>
+    <div class="footer-title">🌊 Week-end Anniversaire Arcachon 2026</div>
+    <div class="footer-text">Que le meilleur clan l'emporte !</div>
+    <div class="footer-emojis">👑 💼 🔥</div>
+  </footer>
+</div>
+
+<!-- ════════════ PAGE 3 — PROGRAMME ════════════ -->
+<div class="page" id="page-programme">
+  <div class="programme-page">
+    <h1 class="section-title reveal">📅 Programme du Week-end</h1>
+
+    <!-- Fake weather -->
+    <div class="weather-widget reveal">
+      <div class="weather-icon">☀️</div>
+      <div class="weather-info">
+        <h4>Arcachon, France</h4>
+        <p>Ensoleillé — Idéal pour la compétition</p>
+      </div>
+      <div class="weather-temp">27°C</div>
+    </div>
+
+    <!-- VENDREDI -->
+    <div class="day-section reveal">
+      <div class="day-header">
+        <div class="day-badge">📅 Vendredi 29 Mai</div>
+        <div class="day-line"></div>
+      </div>
+      <div class="timeline">
+        <div class="timeline-item">
+          <div class="timeline-time">05:00</div>
+          <div class="timeline-title">🚗 Départ !</div>
+          <div class="timeline-desc">Tout le monde reçoit la feuille Route Bingo. Le jeu commence dès que la voiture roule.</div>
+          <span class="timeline-badge">⚡ LE JEU COMMENCE</span>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-time">05:00 → 12:00</div>
+          <div class="timeline-title">📸 Épreuve 1 : Route Bingo</div>
+          <div class="timeline-desc">Photographiez les cibles sur la route et envoyez les photos dans le groupe WhatsApp. 1 point par photo validée.</div>
+          <span class="timeline-badge">🏅 ÉPREUVE 1</span>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-time">~13:00</div>
+          <div class="timeline-title">🏡 Arrivée à la villa</div>
+          <div class="timeline-desc">Installation, déjeuner, premiers scores annoncés. On se dispute déjà les meilleures chambres.</div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-time">Soirée</div>
+          <div class="timeline-title">✏️ Épreuve 2 : Mimes</div>
+          <div class="timeline-desc">Retour à la villa pour une soirée détente et compétition. 60 secondes par équipe pour faire deviner un maximum de mots.</div>
+          <span class="timeline-badge">🏅 ÉPREUVE 2</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- SAMEDI -->
+    <div class="day-section reveal">
+      <div class="day-header">
+        <div class="day-badge" style="background:linear-gradient(135deg,var(--sunset),var(--rose))">📅 Samedi 30 Mai</div>
+        <div class="day-line" style="background:linear-gradient(90deg,rgba(255,107,53,0.5),transparent)"></div>
+      </div>
+      <div class="timeline">
+        <div class="timeline-item">
+          <div class="timeline-time">Matin</div>
+          <div class="timeline-title">🏔️ Épreuve 3 : Quiz Dune du Pilat</div>
+          <div class="timeline-desc">Questions posées avant la montée. Bonus pour la première équipe atteignant le sommet. Jambes en feu garanties.</div>
+          <span class="timeline-badge">🏅 ÉPREUVE 3</span>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-time">Après-midi</div>
+          <div class="timeline-title">🏅 Épreuve 4 : Tournoi Jardin</div>
+          <div class="timeline-desc">Les équipes s'affrontent en duel sur 4 ateliers : Puissance 4 · Pétanque · Mini Golf · Tennis de table.</div>
+          <span class="timeline-badge">🏅 ÉPREUVE 4</span>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-time">~18:00</div>
+          <div class="timeline-title">⚽ Pause sacrée</div>
+          <div class="timeline-desc">Finale de la Ligue des Champions + apéro bien mérité. Même les compétiteurs ont besoin de souffler.</div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-time">Soirée</div>
+          <div class="timeline-title">🎂 Fête + Épreuve 5 : Blind Test</div>
+          <div class="timeline-desc">Dîner anniversaire en grande pompe, puis blind test intergénérationnel sur 30 extraits musicaux. Des années 70 à aujourd'hui !</div>
+          <span class="timeline-badge">🏅 ÉPREUVE 5</span>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-time">Tard...</div>
+          <div class="timeline-title">📱 Épreuve 6 : Kahoot Surprise</div>
+          <div class="timeline-desc">30 questions sur les anniversaires. Les scores individuels s'additionnent par équipe. Révélation du classement final !</div>
+          <span class="timeline-badge">🏅 ÉPREUVE 6 — FINALE</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- DIMANCHE -->
+    <div class="day-section reveal">
+      <div class="day-header">
+        <div class="day-badge" style="background:linear-gradient(135deg,var(--mint),var(--sky))">📅 Dimanche 31 Mai</div>
+        <div class="day-line" style="background:linear-gradient(90deg,rgba(6,214,160,0.5),transparent)"></div>
+      </div>
+      <div class="timeline">
+        <div class="timeline-item">
+          <div class="timeline-time">Toute la journée</div>
+          <div class="timeline-title">🌅 Brunch, Détente & Piscine</div>
+          <div class="timeline-desc">La compétition est terminée. Le trophée a été remis. Maintenant on profite du soleil, de la piscine et on rentre avec des souvenirs plein la tête (et les jambes endolories).</div>
+          <span class="timeline-badge" style="background:linear-gradient(135deg,var(--mint),var(--sky))">🏆 REMISE DU TROPHÉE</span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <footer>
+    <div class="footer-title">🌊 Week-end Anniversaire Arcachon 2026</div>
+    <div class="footer-text">3 jours d'aventures et de compétition</div>
+    <div class="footer-emojis">🚗 🏔️ 🎂 🏆 🌅</div>
+  </footer>
+</div>
+
+<!-- ════════════ PAGE 4 — RÈGLES ════════════ -->
+<div class="page" id="page-rules">
+  <div class="rules-page">
+    <h1 class="section-title reveal">📋 Livret Officiel des Épreuves</h1>
+    <p style="text-align:center;color:rgba(255,255,255,0.6);margin-bottom:50px;" class="reveal">
+      Lisez attentivement. L'ignorance des règles ne dispense pas de la défaite.
+    </p>
+
+    <div class="rules-grid">
+      <!-- Route Bingo -->
+      <div class="rule-card reveal" style="background:linear-gradient(135deg,rgba(0,119,182,0.2),rgba(0,180,216,0.1));border-color:rgba(0,180,216,0.4);">
+        <div class="rule-card-header">
+          <div class="rule-icon" style="background:rgba(0,180,216,0.2);">📸</div>
+          <div>
+            <h3>Épreuve 1 — Route Bingo</h3>
+            <div style="font-size:0.75rem;color:var(--sky);font-weight:700;letter-spacing:1px;">EN VOITURE · VENDREDI 5H</div>
+          </div>
+        </div>
+        <p>Tout le monde possède la même liste d'éléments à photographier sur le trajet. Le premier qui envoie la photo valide dans le groupe WhatsApp gagne le point pour son équipe.</p>
+        <div class="points-chips">
+          <span class="points-chip" style="background:rgba(0,180,216,0.2);border:1px solid rgba(0,180,216,0.4);color:var(--sky);">📸 1 pt par photo</span>
+          <span class="points-chip" style="background:rgba(6,214,160,0.2);border:1px solid rgba(6,214,160,0.4);color:var(--mint);">⚡ Premier = validé</span>
+        </div>
+      </div>
+
+      <!-- Mimes -->
+      <div class="rule-card reveal" style="background:linear-gradient(135deg,rgba(131,56,236,0.2),rgba(255,107,53,0.1));border-color:rgba(131,56,236,0.4);">
+        <div class="rule-card-header">
+          <div class="rule-icon" style="background:rgba(131,56,236,0.2);">✏️</div>
+          <div>
+            <h3>Épreuve 2 — Mimes</h3>
+            <div style="font-size:0.75rem;color:#8338EC;font-weight:700;letter-spacing:1px;">SOIRÉE VENDREDI</div>
+          </div>
+        </div>
+        <p>Chaque équipe dispose de <strong>60 secondes</strong> pour faire deviner un maximum de mots à ses coéquipiers. Aucune parole autorisée, uniquement les gestes !</p>
+        <div class="points-chips">
+          <span class="points-chip" style="background:rgba(131,56,236,0.2);border:1px solid rgba(131,56,236,0.4);color:#8338EC;">🎭 2 pts par mot trouvé</span>
+          <span class="points-chip" style="background:rgba(255,107,53,0.2);border:1px solid rgba(255,107,53,0.4);color:var(--sunset);">⏱️ 60 secondes</span>
+        </div>
+      </div>
+
+      <!-- Quiz Dune -->
+      <div class="rule-card reveal" style="background:linear-gradient(135deg,rgba(255,214,10,0.15),rgba(255,107,53,0.1));border-color:rgba(255,214,10,0.4);">
+        <div class="rule-card-header">
+          <div class="rule-icon" style="background:rgba(255,214,10,0.2);">🏔️</div>
+          <div>
+            <h3>Épreuve 3 — Quiz Dune du Pilat</h3>
+            <div style="font-size:0.75rem;color:var(--sun);font-weight:700;letter-spacing:1px;">SAMEDI MATIN</div>
+          </div>
+        </div>
+        <p>Le quiz se déroule <strong>au pied de la dune</strong> avant la montée. La première équipe donnant la bonne réponse gagne les points.</p>
+        <ul class="rule-list">
+          <li>🧠 Questions au pied de la dune</li>
+          <li>⚡ Première bonne réponse = points</li>
+          <li>🏔️ Bonus : première équipe au sommet</li>
+        </ul>
+      </div>
+
+      <!-- Tournoi Jardin -->
+      <div class="rule-card reveal" style="background:linear-gradient(135deg,rgba(6,214,160,0.15),rgba(0,180,216,0.1));border-color:rgba(6,214,160,0.4);">
+        <div class="rule-card-header">
+          <div class="rule-icon" style="background:rgba(6,214,160,0.2);">🏅</div>
+          <div>
+            <h3>Épreuve 4 — Tournoi Jardin</h3>
+            <div style="font-size:0.75rem;color:var(--mint);font-weight:700;letter-spacing:1px;">SAMEDI APRÈS-MIDI</div>
+          </div>
+        </div>
+        <p>Le tournoi comprend <strong>4 activités</strong> avec des confrontations en 2 contre 2 :</p>
+        <ul class="rule-list">
+          <li>🔴 Puissance 4</li>
+          <li>🎯 Pétanque</li>
+          <li>⛳ Mini Golf</li>
+          <li>🏓 Tennis de table</li>
+        </ul>
+        <p style="margin-top:10px;">Les équipes tournent pour que tout le monde s'affronte. Chaque victoire rapporte des points.</p>
+      </div>
+
+      <!-- Blind Test -->
+      <div class="rule-card reveal" style="background:linear-gradient(135deg,rgba(255,0,110,0.15),rgba(131,56,236,0.1));border-color:rgba(255,0,110,0.4);">
+        <div class="rule-card-header">
+          <div class="rule-icon" style="background:rgba(255,0,110,0.2);">🎵</div>
+          <div>
+            <h3>Épreuve 5 — Blind Test</h3>
+            <div style="font-size:0.75rem;color:var(--rose);font-weight:700;letter-spacing:1px;">SOIRÉE SAMEDI</div>
+          </div>
+        </div>
+        <p>30 extraits musicaux couvrant 3 générations, chaque génération ayant son avantage naturel :</p>
+        <ul class="rule-list">
+          <li>📻 Années 70–80 → avantage Équipe 1</li>
+          <li>💽 Années 90–2000 → avantage Équipe 2</li>
+          <li>📱 Années 2010–2020 → avantage Équipe 3</li>
+        </ul>
+        <div class="points-chips">
+          <span class="points-chip" style="background:rgba(255,214,10,0.2);border:1px solid rgba(255,214,10,0.4);color:var(--sun);">🎵+🎤 Titre + artiste = 5 pts</span>
+          <span class="points-chip" style="background:rgba(255,107,53,0.2);border:1px solid rgba(255,107,53,0.4);color:var(--sunset);">🎵 Titre seul = 2 pts</span>
+        </div>
+      </div>
+
+      <!-- Kahoot -->
+      <div class="rule-card reveal" style="background:linear-gradient(135deg,rgba(0,180,216,0.15),rgba(6,214,160,0.1));border-color:rgba(0,180,216,0.4);">
+        <div class="rule-card-header">
+          <div class="rule-icon" style="background:rgba(0,180,216,0.2);">📱</div>
+          <div>
+            <h3>Épreuve 6 — Kahoot Surprise</h3>
+            <div style="font-size:0.75rem;color:var(--turquoise);font-weight:700;letter-spacing:1px;">TARD LE SOIR SAMEDI</div>
+          </div>
+        </div>
+        <p>Jeu individuel sur téléphone. <strong>Tout le monde joue</strong>, sauf Gregory, Clara et Noah qui fêtent leur anniversaire 🎂</p>
+        <p style="margin-top:10px;">30 questions sur les anniversaires. Les scores individuels s'additionnent par équipe.</p>
+        <ul class="rule-list">
+          <li>🥇 Équipe 1ère → 15 points bonus</li>
+          <li>🥈 Équipe 2ème → 10 points bonus</li>
+          <li>🥉 Équipe 3ème → 5 points bonus</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <footer>
+    <div class="footer-title">📋 Règlement Officiel Arcachon 2026</div>
+    <div class="footer-text">Tout litige sera tranché par le comité d'arbitrage (aka Gregory)</div>
+    <div class="footer-emojis">⚖️ 🏆 🎯</div>
+  </footer>
+</div>
+
+<!-- ════════════ PAGE 5 — SCORES ════════════ -->
+<div class="page" id="page-scores">
+  <div class="score-page">
+    <div class="scoreboard">
+      <div class="scoreboard-header reveal">
+        <div class="live-badge">
+          <div class="live-dot"></div>
+          SCORES EN DIRECT
+        </div>
+        <h1 class="section-title" style="margin-bottom:8px;">🏆 Classement Live</h1>
+        <p style="color:rgba(255,255,255,0.5);font-size:0.9rem;">Scores sauvegardés automatiquement</p>
+      </div>
+
+      <!-- LOCK OVERLAY (visible si non connecté) -->
+      <div id="lockOverlay" class="lock-overlay reveal">
+        <span class="lock-icon">🔐</span>
+        <div class="lock-title">Zone Administrateur</div>
+        <div class="lock-subtitle">Entrez le mot de passe pour modifier les scores</div>
+        <div class="lock-input-row">
+          <input class="lock-input" type="password" id="pwdInput" placeholder="••••••" maxlength="20"
+            onkeydown="if(event.key==='Enter') checkPassword()">
+          <button class="lock-btn" onclick="checkPassword()">🔓 Entrer</button>
+        </div>
+        <div class="lock-error-msg" id="lockError"></div>
+      </div>
+
+      <!-- ADMIN BADGE (visible si connecté) -->
+      <div id="adminBadgeBar" style="display:none;text-align:center;margin-bottom:24px;">
+        <span class="admin-badge">✅ Mode admin activé</span>
+        <button class="logout-btn" onclick="logout()">🔒 Verrouiller</button>
+      </div>
+
+      <div id="scoreboardCards" class="reveal"></div>
+
+      <div class="score-history reveal">
+        <div class="history-title">📜 Historique des points</div>
+        <ul class="history-list" id="historyList">
+          <li style="color:rgba(255,255,255,0.4);font-style:italic;">Aucun point enregistré pour l'instant...</li>
+        </ul>
+        <button class="reset-btn" id="resetBtn" style="display:none;" onclick="resetScores()">🔄 Réinitialiser les scores</button>
+      </div>
+    </div>
+  </div>
+  <footer>
+    <div class="footer-title">🏆 Scoreboard Live — Arcachon 2026</div>
+    <div class="footer-text">Que le meilleur gagne !</div>
+    <div class="footer-emojis">🥇 🥈 🥉</div>
+  </footer>
+</div>
+
+<script>
+/* ════════════════════════════════════════
+   LOADER
+════════════════════════════════════════ */
+window.addEventListener('load', () => {
+  setTimeout(() => {
+    document.getElementById('loader').classList.add('hidden');
+    initParticles();
+    initReveal();
+    updateScoreboard();
+  }, 1800);
+});
+
+/* ════════════════════════════════════════
+   CURSOR
+════════════════════════════════════════ */
+const cursor = document.getElementById('cursor');
+const cursorDot = document.getElementById('cursorDot');
+let mouseX = 0, mouseY = 0, curX = 0, curY = 0;
+document.addEventListener('mousemove', e => {
+  mouseX = e.clientX; mouseY = e.clientY;
+  cursorDot.style.left = mouseX + 'px';
+  cursorDot.style.top = mouseY + 'px';
+});
+function animCursor() {
+  curX += (mouseX - curX) * 0.15;
+  curY += (mouseY - curY) * 0.15;
+  cursor.style.left = curX + 'px';
+  cursor.style.top = curY + 'px';
+  requestAnimationFrame(animCursor);
+}
+animCursor();
+
+/* ════════════════════════════════════════
+   NAVIGATION
+════════════════════════════════════════ */
+const pages = ['home','teams','programme','rules','scores'];
+function showPage(id) {
+  pages.forEach(p => {
+    document.getElementById('page-' + p).classList.remove('active');
+    document.getElementById('nav-' + p).classList.remove('active');
+  });
+  document.getElementById('page-' + id).classList.add('active');
+  document.getElementById('nav-' + id).classList.add('active');
+  window.scrollTo(0, 0);
+  setTimeout(initReveal, 100);
+  if(id === 'scores') updateScoreboard();
+  if(id === 'teams') animateTeamBars();
+  // Close mobile menu
+  document.getElementById('navLinks').classList.remove('open');
+}
+
+document.getElementById('mobileMenuBtn').addEventListener('click', () => {
+  document.getElementById('navLinks').classList.toggle('open');
+});
+
+/* ════════════════════════════════════════
+   COUNTDOWN
+════════════════════════════════════════ */
+function updateCountdown() {
+  const target = new Date('2026-05-29T05:00:00');
+  const now = new Date();
+  const diff = target - now;
+  if(diff <= 0) {
+    document.getElementById('c-days').textContent = '00';
+    document.getElementById('c-hours').textContent = '00';
+    document.getElementById('c-mins').textContent = '00';
+    document.getElementById('c-secs').textContent = '00';
+    return;
+  }
+  const d = Math.floor(diff / 86400000);
+  const h = Math.floor((diff % 86400000) / 3600000);
+  const m = Math.floor((diff % 3600000) / 60000);
+  const s = Math.floor((diff % 60000) / 1000);
+  document.getElementById('c-days').textContent = String(d).padStart(2,'0');
+  document.getElementById('c-hours').textContent = String(h).padStart(2,'0');
+  document.getElementById('c-mins').textContent = String(m).padStart(2,'0');
+  document.getElementById('c-secs').textContent = String(s).padStart(2,'0');
+}
+updateCountdown();
+setInterval(updateCountdown, 1000);
+
+/* ════════════════════════════════════════
+   SCROLL REVEAL
+════════════════════════════════════════ */
+function initReveal() {
+  const els = document.querySelectorAll('.reveal:not(.visible)');
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach((e, i) => {
+      if(e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('visible'), i * 80);
+      }
+    });
+  }, { threshold: 0.1 });
+  els.forEach(el => obs.observe(el));
+}
+initReveal();
+
+/* ════════════════════════════════════════
+   PARTICLES
+════════════════════════════════════════ */
+function initParticles() {
+  const colors = ['#0077B6','#FFD60A','#FF6B35','#FF006E','#06D6A0','#48CAE4'];
+  for(let i = 0; i < 15; i++) {
+    const p = document.createElement('div');
+    p.className = 'particle';
+    const size = 4 + Math.random() * 6;
+    p.style.cssText = `
+      width:${size}px;height:${size}px;
+      left:${Math.random()*100}%;
+      background:${colors[Math.floor(Math.random()*colors.length)]};
+      animation-duration:${15+Math.random()*20}s;
+      animation-delay:${-Math.random()*20}s;
+    `;
+    document.body.appendChild(p);
+  }
+}
+
+/* ════════════════════════════════════════
+   SOUND (simulated)
+════════════════════════════════════════ */
+let soundOn = false;
+const soundBtn = document.getElementById('soundBtn');
+const easterMsg = document.getElementById('easterMsg');
+
+soundBtn.addEventListener('click', () => {
+  soundOn = !soundOn;
+  soundBtn.textContent = soundOn ? '🔇' : '🔊';
+  easterMsg.style.display = 'block';
+  easterMsg.textContent = soundOn ? '🎵 Ambiance Arcachon activée !' : '🔇 Silence radio... pour l\'instant';
+  setTimeout(() => easterMsg.style.display = 'none', 2500);
+});
+
+/* ════════════════════════════════════════
+   PASSWORD / AUTH
+════════════════════════════════════════ */
+const ADMIN_PWD = 'caca1';
+let isAdmin = false;
+
+function checkPassword() {
+  const input = document.getElementById('pwdInput');
+  const errorEl = document.getElementById('lockError');
+  if(input.value === ADMIN_PWD) {
+    isAdmin = true;
+    input.value = '';
+    errorEl.textContent = '';
+    document.getElementById('lockOverlay').style.display = 'none';
+    document.getElementById('adminBadgeBar').style.display = 'block';
+    document.getElementById('resetBtn').style.display = 'inline-block';
+    updateScoreboard();
+  } else {
+    errorEl.textContent = '❌ Mot de passe incorrect. Réessaie !';
+    input.classList.add('error');
+    input.value = '';
+    setTimeout(() => input.classList.remove('error'), 500);
+  }
+}
+
+function logout() {
+  isAdmin = false;
+  document.getElementById('lockOverlay').style.display = 'block';
+  document.getElementById('adminBadgeBar').style.display = 'none';
+  document.getElementById('resetBtn').style.display = 'none';
+  updateScoreboard();
+}
+
+/* ════════════════════════════════════════
+   SCORES (localStorage)
+════════════════════════════════════════ */
+const TEAMS = [
+  { id: 1, name: '50 Nuances de Genoux', emoji: '👑', color: '#8338EC', bg: 'rgba(131,56,236,0.2)', border: 'rgba(131,56,236,0.5)', bar: 'linear-gradient(90deg,#8338EC,#FF6B35)' },
+  { id: 2, name: 'Les Seigneurs des Impôts', emoji: '💼', color: '#00B4D8', bg: 'rgba(0,180,216,0.2)', border: 'rgba(0,180,216,0.5)', bar: 'linear-gradient(90deg,#0077B6,#00B4D8)' },
+  { id: 3, name: 'Génération Brainrot', emoji: '🔥', color: '#FF006E', bg: 'rgba(255,0,110,0.2)', border: 'rgba(255,0,110,0.5)', bar: 'linear-gradient(90deg,#FF006E,#FFD60A)' },
+];
+
+function getScores() {
+  try { return JSON.parse(localStorage.getItem('arcachon-scores') || '[0,0,0]'); }
+  catch { return [0,0,0]; }
+}
+function getHistory() {
+  try { return JSON.parse(localStorage.getItem('arcachon-history') || '[]'); }
+  catch { return []; }
+}
+function saveScores(scores) { localStorage.setItem('arcachon-scores', JSON.stringify(scores)); }
+function saveHistory(h) { localStorage.setItem('arcachon-history', JSON.stringify(h.slice(-20))); }
+
+let prevLeader = -1;
+
+function updateScoreboard() {
+  const scores = getScores();
+  const history = getHistory();
+  const sorted = TEAMS.map((t,i) => ({...t, score: scores[i], idx: i})).sort((a,b) => b.score - a.score);
+  const rankEmojis = ['🥇','🥈','🥉'];
+
+  // Update team page bars
+  TEAMS.forEach((t,i) => {
+    const el = document.getElementById(`team${i+1}-score-display`);
+    if(el) el.textContent = scores[i] + ' pts';
+    const max = Math.max(...scores, 1);
+    const bars = document.querySelectorAll(`.team${i+1}-bar`);
+    bars.forEach(b => b.style.width = (scores[i]/max*100) + '%');
+  });
+
+  // Update scoreboard cards
+  const container = document.getElementById('scoreboardCards');
+  if(!container) return;
+  container.innerHTML = '';
+
+  const newLeader = sorted[0].idx;
+  if(prevLeader !== -1 && newLeader !== prevLeader) launchConfetti();
+  prevLeader = newLeader;
+
+  sorted.forEach((team, rank) => {
+    const max = Math.max(...scores, 1);
+    const pct = (team.score / max * 100).toFixed(1);
+    const card = document.createElement('div');
+    card.className = `score-team-card rank-${rank+1}`;
+    card.innerHTML = `
+      <div class="rank-icon">${rankEmojis[rank]}</div>
+      <div class="team-score-info">
+        <div class="team-score-name">${team.emoji} ${team.name}</div>
+        <div class="team-score-bar-track">
+          <div class="team-score-bar-fill" style="width:${pct}%;background:${team.bar};box-shadow:0 0 10px ${team.color}"></div>
+        </div>
+      </div>
+      ${isAdmin ? `
+      <div class="score-controls">
+        <button class="score-btn minus" onclick="changeScore(${team.idx}, -5)">−5</button>
+        <button class="score-btn minus" onclick="changeScore(${team.idx}, -1)">−</button>
+        <div class="score-num" id="sc-num-${team.idx}" style="color:${team.color};text-shadow:0 0 20px ${team.color}">${team.score}</div>
+        <button class="score-btn plus" onclick="changeScore(${team.idx}, 1)">+</button>
+        <button class="score-btn plus" onclick="changeScore(${team.idx}, 5)">+5</button>
+      </div>` : `
+      <div class="score-num" id="sc-num-${team.idx}" style="color:${team.color};text-shadow:0 0 20px ${team.color};min-width:70px;text-align:center;font-family:var(--font-mono);font-size:2rem;font-weight:700">${team.score}</div>
+      `}
+    `;
+    container.appendChild(card);
+  });
+
+  // History
+  const histList = document.getElementById('historyList');
+  if(histList) {
+    if(history.length === 0) {
+      histList.innerHTML = '<li style="color:rgba(255,255,255,0.4);font-style:italic;">Aucun point enregistré pour l\'instant...</li>';
+    } else {
+      histList.innerHTML = history.slice().reverse().map(h =>
+        `<li>${h.emoji} <strong style="color:${h.color}">${h.team}</strong> ${h.delta > 0 ? '+'+h.delta : h.delta} pts → ${h.total} pts</li>`
+      ).join('');
+    }
+  }
+}
+
+function changeScore(idx, delta) {
+  const scores = getScores();
+  scores[idx] = Math.max(0, scores[idx] + delta);
+  saveScores(scores);
+
+  const history = getHistory();
+  const team = TEAMS[idx];
+  history.push({ team: team.name, emoji: team.emoji, color: team.color, delta, total: scores[idx], time: new Date().toLocaleTimeString('fr-FR') });
+  saveHistory(history);
+
+  // Flash animation
+  const numEl = document.getElementById(`sc-num-${idx}`);
+  if(numEl) { numEl.classList.remove('score-flash'); void numEl.offsetWidth; numEl.classList.add('score-flash'); }
+
+  updateScoreboard();
+  if(soundOn) playBeep(delta > 0 ? 880 : 440);
+}
+
+function resetScores() {
+  if(!isAdmin) return;
+  if(confirm('Réinitialiser tous les scores ? Cette action est irréversible.')) {
+    localStorage.removeItem('arcachon-scores');
+    localStorage.removeItem('arcachon-history');
+    prevLeader = -1;
+    updateScoreboard();
+  }
+}
+
+/* ════════════════════════════════════════
+   CONFETTI
+════════════════════════════════════════ */
+function launchConfetti() {
+  const colors = ['#FFD60A','#FF006E','#0077B6','#06D6A0','#8338EC','#FF6B35'];
+  for(let i = 0; i < 60; i++) {
+    const c = document.createElement('div');
+    c.className = 'confetti-piece';
+    c.style.cssText = `
+      left:${Math.random()*100}%;
+      background:${colors[Math.floor(Math.random()*colors.length)]};
+      width:${6+Math.random()*8}px;
+      height:${6+Math.random()*8}px;
+      border-radius:${Math.random() > 0.5 ? '50%' : '2px'};
+      animation-duration:${2+Math.random()*2}s;
+      animation-delay:${Math.random()*0.5}s;
+    `;
+    document.body.appendChild(c);
+    setTimeout(() => c.remove(), 4000);
+  }
+}
+
+/* ════════════════════════════════════════
+   WEB AUDIO BEEP
+════════════════════════════════════════ */
+function playBeep(freq) {
+  try {
+    const ctx = new (window.AudioContext || window.webkitAudioContext)();
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.connect(gain); gain.connect(ctx.destination);
+    osc.frequency.value = freq;
+    osc.type = 'sine';
+    gain.gain.setValueAtTime(0.3, ctx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.3);
+    osc.start(); osc.stop(ctx.currentTime + 0.3);
+  } catch(e) {}
+}
+
+/* ════════════════════════════════════════
+   TEAM BAR ANIMATION
+════════════════════════════════════════ */
+function animateTeamBars() {
+  const scores = getScores();
+  const max = Math.max(...scores, 1);
+  setTimeout(() => {
+    TEAMS.forEach((t,i) => {
+      const bars = document.querySelectorAll(`.team${i+1}-bar`);
+      bars.forEach(b => b.style.width = (scores[i]/max*100) + '%');
+    });
+  }, 300);
+}
+
+/* ════════════════════════════════════════
+   EASTER EGGS
+════════════════════════════════════════ */
+let konamiCode = [];
+const konamiSeq = [38,38,40,40,37,39,37,39,66,65];
+document.addEventListener('keydown', e => {
+  konamiCode.push(e.keyCode);
+  if(konamiCode.length > 10) konamiCode.shift();
+  if(JSON.stringify(konamiCode) === JSON.stringify(konamiSeq)) {
+    launchConfetti();
+    easterMsg.style.display = 'block';
+    easterMsg.textContent = '🎉 Code Konami ! Génération Brainrot approve !';
+    setTimeout(() => easterMsg.style.display = 'none', 3000);
+  }
+});
+
+// Triple click easter egg on logo
+let logoClicks = 0;
+document.querySelector('.nav-logo').addEventListener('click', () => {
+  logoClicks++;
+  if(logoClicks >= 3) {
+    logoClicks = 0;
+    easterMsg.style.display = 'block';
+    easterMsg.textContent = '🦀 Les crabes d\'Arcachon te saluent !';
+    setTimeout(() => easterMsg.style.display = 'none', 2500);
+  }
+});
+
+/* Init */
+updateScoreboard();
+</script>
+</body>
+</html>
